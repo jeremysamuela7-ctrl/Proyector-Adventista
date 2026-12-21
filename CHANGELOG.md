@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 0.16.0b3 · R3-F2 · Salida externa
+
+- La salida a pantalla completa utiliza una ventana sin bordes y en primer plano para cubrir la barra de tareas. Ensayo en ventana conserva sus controles normales.
+- El motor R3-F2 se instala en una carpeta independiente. Se conserva el perfil beta y la tecla F1 abre la ayuda.
+
 ## 0.16.0b3 · R3-F1 · Candidata para Windows x64
 
 - F1 y Ayuda abren el manual local con capturas, PDF y culto de ensayo. Esc vuelve a la consola.

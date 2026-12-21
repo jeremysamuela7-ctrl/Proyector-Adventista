@@ -1,4 +1,4 @@
-# Proyector Adventista · Beta 3 R3-F1
+# Proyector Adventista · Beta 3 R3-F2
 
 Candidata para Windows x64 · 0.16.0b3 · etiqueta propuesta `v0.16.0-beta.3`
 
@@ -24,7 +24,7 @@ Get-FileHash .\Proyector-Adventista-Portable-x64.zip -Algorithm SHA256
 
 La primera preparación requiere internet, unos 140 MB de descarga y 1 GB libre. Se comprueban cuatro descargas mediante [huellas fijas](../scripts/windows/dependencias.lock). No hace falta instalar Python por separado. Después puedes trabajar sin conexión con contenido local.
 
-El instalador usa `%LOCALAPPDATA%\Programs\ProyectorAdventistaBeta\0.16.0b3-r3-f1` y comparte el perfil beta de Windows. Si ya existe esa revisión, ofrece abrirla y no sustituye el motor. Para probar una recompilación usa una portable en una carpeta nueva. Para sustituir una instalación de ensayo, cierra la aplicación y conserva una copia del perfil y de la carpeta anterior fuera de la ruta de instalación antes de volver a ejecutar el instalador. No abras dos revisiones a la vez.
+El instalador usa `%LOCALAPPDATA%\Programs\ProyectorAdventistaBeta\0.16.0b3-r3-f2` y comparte el perfil beta de Windows. Si ya existe esa revisión, ofrece abrirla y no sustituye el motor. Para probar una recompilación usa una portable en una carpeta nueva. Para sustituir una instalación de ensayo, cierra la aplicación y conserva una copia del perfil y de la carpeta anterior fuera de la ruta de instalación antes de volver a ejecutar el instalador. No abras dos revisiones a la vez.
 
 La portable conserva el perfil en Datos, junto al motor. Conserva toda la carpeta para uso personal. Para compartir, usa únicamente el ZIP original sin inicializar. Consulta [datos locales](DATOS.md) y [avisos de terceros](THIRD_PARTY.md).
 
@@ -34,7 +34,7 @@ La portable conserva el perfil en Datos, junto al motor. Conserva toda la carpet
 2. Proyecta la bienvenida. Prepara la actividad siguiente y verifica que la salida se mantiene. F9 congela la imagen y F8 alterna negro. El audio puede continuar. F6 detiene la reproducción.
 3. En Windows usa Extender y revisa el destino antes de enviar contenido. Cerrar la salida puede mostrar el escritorio.
 
-Siguen pendientes la validación física de HDMI y 4K, las capturas de Brave y PowerPoint en el equipo de uso, una sesión de 90 minutos y la instalación en otra PC. Los códecs y las ventanas protegidas dependen del sistema.
+En la LG de prueba a 3840 × 2160 y escala 300 % se verificaron la salida de Windows, la captura de Brave y PowerPoint y la congelación. La salida externa recupera su posición si la barra de tareas se superpone. La comprobación es periódica y pueden aparecer superposiciones transitorias. Quedan pendientes la inspección visual del panel físico, desconexión y reconexión de HDMI, una sesión de 90 minutos y otra PC.
 
 ## Reconstrucción local
 

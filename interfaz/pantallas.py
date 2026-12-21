@@ -1,3 +1,4 @@
+from interfaz.guardia import GuardiaSalida
 from PySide6.QtCore import QObject, Qt, Signal
 from PySide6.QtWidgets import QApplication, QComboBox
 
@@ -27,6 +28,7 @@ class Pantallas(QObject):
         super().__init__(operador)
         self.operador = operador
         self.salida = salida
+        self.guardia = GuardiaSalida(salida)
         self.selector = QComboBox()
         self.selector.setPlaceholderText("Selecciona una salida")
         self.destino = None
@@ -88,6 +90,11 @@ class Pantallas(QObject):
         self.destino = p
         self.bloqueada = False
         self.selector.setEnabled(False)
+        # Solo la salida externa debe quedar por encima de la barra de tareas.
+        # Cambiar las banderas antes de elegir pantalla: Qt puede recrear la ventana.
+        self.salida.setWindowFlag(Qt.WindowDoesNotAcceptFocus, p is not None)
+        self.salida.setWindowFlag(Qt.FramelessWindowHint, p is not None)
+        self.salida.setWindowFlag(Qt.WindowStaysOnTopHint, p is not None)
         self.salida.setAttribute(Qt.WA_ShowWithoutActivating, p is not None)
         if p is None:
             self.salida.setCursor(Qt.ArrowCursor)
@@ -102,9 +109,11 @@ class Pantallas(QObject):
             self.salida.showFullScreen()
             self.operador.activateWindow()
             self.operador.editor.setFocus()
+            self.guardia.iniciar()
         return True
 
     def cerrar(self):
+        self.guardia.stop()
         self.destino = None
         self.selector.setEnabled(True)
         if not self.bloqueada:

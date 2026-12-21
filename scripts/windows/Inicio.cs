@@ -12,9 +12,9 @@ using System.Threading.Tasks;
 [assembly:AssemblyVersion("0.16.0.3")]
 
 class Inicio {
-    const string Titulo = "Proyector Adventista · Beta 3 R3 F1";
+    const string Titulo = "Proyector Adventista · Beta 3 R3 F2";
     const string Nombre = "ProyectorAdventista.exe";
-    const string Motor = "Motor-0.16.0b3-r3-f1";
+    const string Motor = "Motor-0.16.0b3-r3-f2";
     static Stream Recurso(string nombre) {
         return Assembly.GetExecutingAssembly().GetManifestResourceStream(nombre);
     }
@@ -116,7 +116,7 @@ class Inicio {
             }
             if (instalar) {
                 File.Copy(Assembly.GetExecutingAssembly().Location, Path.Combine(tmp, Nombre));
-                Finalizar(tmp, Path.Combine(raiz, "0.16.0b3-r3-f1"));
+                Finalizar(tmp, Path.Combine(raiz, "0.16.0b3-r3-f2"));
             } else {
                 Finalizar(motor, Path.Combine(raiz, Motor));
             }
@@ -157,7 +157,7 @@ class Inicio {
 #endif
             string local = AppDomain.CurrentDomain.BaseDirectory;
             string raiz = portable ? local : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "ProyectorAdventistaBeta");
-            string destino = portable ? local : Path.Combine(raiz, "0.16.0b3-r3-f1");
+            string destino = portable ? local : Path.Combine(raiz, "0.16.0b3-r3-f2");
             if (File.Exists(Path.Combine(local, Motor, "pythonw.exe")) && (portable || instalado)) {
                 Abrir(local, portable);
                 return;
