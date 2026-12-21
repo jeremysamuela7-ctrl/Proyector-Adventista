@@ -22,6 +22,8 @@ def seleccion(externas, anterior, bloqueada, manual):
 
 
 class Pantallas(QObject):
+    antes_de_perder = Signal()
+    actualizadas = Signal()
     perdida = Signal()
 
     def __init__(self, operador, salida):
@@ -59,6 +61,7 @@ class Pantallas(QObject):
         self.refrescar()
 
     def desconectar(self):
+        self.antes_de_perder.emit()
         self.bloqueada = True
         self.salida.close()
         self.selector.setCurrentIndex(-1)
@@ -77,6 +80,7 @@ class Pantallas(QObject):
         indice = seleccion(externas, anterior, self.bloqueada,
                            self.manual or self.salida.isVisible())
         self.selector.setCurrentIndex(indice)
+        self.actualizadas.emit()
         self.selector.setToolTip("Selecciona el destino antes de abrir la salida." if externas else
                                  "Conecta la televisión y pulsa Windows + P → Extender.")
 

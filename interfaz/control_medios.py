@@ -164,6 +164,7 @@ class ControlMultimedia:
         else:
             self.himnos.detener()
             self.reproductor.stop()
+            self.recuperacion.descartar()
             self.origen_video = self.actividades.origen(Path(r).name)
             self.recurso=r
             self.reproductor.setSource(QUrl.fromLocalFile(r))
@@ -252,6 +253,7 @@ class ControlMultimedia:
         self.visual=""
 
     def detener_todo(self):
+        self.recuperacion.descartar()
         self.seguimiento.cancelar()
         self.himnos.detener()
         self.reproductor.stop()

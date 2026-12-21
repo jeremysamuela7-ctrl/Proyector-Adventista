@@ -8,7 +8,7 @@ Pulsa **F1** o selecciona **Ayuda** en la consola para consultar el manual sin c
 
 ![Programa del culto, vista previa y monitor de salida](docs/screenshots/portada.png)
 
-**Beta 0.16.0b3 R3-F2 para Windows x64.** Consola en español para preparar el siguiente elemento de un culto mientras la congregación sigue viendo la salida actual. Funciona sin conexión después de instalar las dependencias y preparar los recursos locales.
+**Beta 0.16.0b3 R3-F3 para Windows x64.** Consola en español para preparar el siguiente elemento de un culto mientras la congregación sigue viendo la salida actual. Funciona sin conexión después de instalar las dependencias y preparar los recursos locales.
 
 > Esta edición empieza con datos de ensayo. La Biblia DEMO contiene frases de prueba que no son Escritura. El Himnario ofrece posiciones numeradas vacías. No incluye traducciones bíblicas, catálogo editorial, letras, pistas ni programas personales. Usa únicamente recursos propios o autorizados.
 
@@ -16,7 +16,7 @@ Pulsa **F1** o selecciona **Ayuda** en la consola para consultar el manual sin c
 
 Elige un paquete de la misma revisión y verifica su [suma SHA-256](docs/RELEASE.md) antes de abrirlo. Los lanzadores están sin firma digital. La primera preparación requiere internet, unos 140 MB de descarga y 1 GB libre.
 
-- **Equipo habitual**. Ejecuta `Proyector-Adventista-Setup-x64.exe` y confirma la instalación para tu usuario. Si ya tienes una R3-F2 de prueba, consulta las notas antes de instalar.
+- **Equipo habitual**. Ejecuta `Proyector-Adventista-Setup-x64.exe` y confirma la instalación para tu usuario. Si ya tienes una R3-F3 de prueba, consulta las notas antes de instalar.
 - **Prueba independiente**. Extrae `Proyector-Adventista-Portable-x64.zip` en una carpeta nueva con permisos de escritura. Abre `ProyectorAdventista.exe`. Conserva la carpeta completa, incluidos Motor y Datos.
 
 Ensaya antes de usarla en el culto. F1 abre el manual sin cambiar la salida.
@@ -32,6 +32,10 @@ py -3.13 -m venv .venv
 ~~~
 
 Para iniciar sin consola en las siguientes ocasiones, usa el mismo comando con pythonw.exe. Alternativamente, con uv instalado, ejecuta `uv sync --frozen` y `uv run --frozen python app.py`. Los binarios de ensayo no forman parte de esta edición de fuentes.
+
+## Recuperar un video al reconectar la televisión
+
+Al perder la pantalla, la consola guarda el tiempo del video durante la sesión. Cuando vuelva la pantalla, confirma el destino y elige **Continuar**, **Reproducir desde el inicio** o **Cancelar**. [Detalles y límites](docs/RELEASE.md).
 
 ## Primer ensayo
 

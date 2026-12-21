@@ -1,4 +1,5 @@
 from interfaz.actividades import Envio
+from interfaz.recuperacion import Recuperacion
 from interfaz.transporte import Transporte
 from interfaz.espacio import Espacio, divisor
 from interfaz.captura import ControlCaptura
@@ -142,6 +143,7 @@ class Consola(ControlCaptura, Planificador, ControlMultimedia, QWidget):
         self.himnos.ver(self.himnos.combo.currentIndex())
         self.modo.currentIndexChanged.connect(self.cambiar)
         self.iniciar_medios(ruta)
+        self.recuperacion = Recuperacion(self)
         self.transporte = Transporte(self)
         self.audio_actual = self.transporte.nombre
         self.pausa = self.transporte.pausa
@@ -454,6 +456,7 @@ class Consola(ControlCaptura, Planificador, ControlMultimedia, QWidget):
             self.salida.close()
             return
         if self.pantallas.abrir():
+            self.recuperacion.descartar()
             self.registrar_atajo(True)
             self.actualizar()
             self.aviso.setText("Ctrl + Enter para proyectar   ·   F8 para negro o restaurar")

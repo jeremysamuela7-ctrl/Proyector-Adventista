@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 0.16.0b3 · R3-F3 · Recuperación de video
+
+- La pérdida de una pantalla externa guarda el punto del video en reproducción o en pausa. Al reconectar se puede continuar, reiniciar o cancelar con la salida cerrada.
+
 ## 0.16.0b3 · R3-F2 · Salida externa
 
 - Icono propio para la consola, el instalador, el acceso directo y la versión portable.

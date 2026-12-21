@@ -1,4 +1,4 @@
-# Proyector Adventista · Beta 3 R3-F2
+# Proyector Adventista · Beta 3 R3-F3
 
 Candidata para Windows x64 · 0.16.0b3 · etiqueta propuesta `v0.16.0-beta.3`
 
@@ -24,9 +24,15 @@ Get-FileHash .\Proyector-Adventista-Portable-x64.zip -Algorithm SHA256
 
 La primera preparación requiere internet, unos 140 MB de descarga y 1 GB libre. Se comprueban cuatro descargas mediante [huellas fijas](../scripts/windows/dependencias.lock). No hace falta instalar Python por separado. Después puedes trabajar sin conexión con contenido local.
 
-El instalador usa `%LOCALAPPDATA%\Programs\ProyectorAdventistaBeta\0.16.0b3-r3-f2-icono` y comparte el perfil beta de Windows. Si ya existe esa misma compilación con icono, ofrece abrirla y no sustituye el motor. Para probar una recompilación usa una portable en una carpeta nueva. Para sustituir una instalación de ensayo, cierra la aplicación y conserva una copia del perfil y de la carpeta anterior fuera de la ruta de instalación antes de volver a ejecutar el instalador. No abras dos revisiones a la vez.
+El instalador usa `%LOCALAPPDATA%\Programs\ProyectorAdventistaBeta\0.16.0b3-r3-f3` y comparte el perfil beta de Windows. Si ya existe esa misma revisión, ofrece abrirla y no sustituye el motor. Para probar una recompilación usa una portable en una carpeta nueva. Para sustituir una instalación de ensayo, cierra la aplicación y conserva una copia del perfil y de la carpeta anterior fuera de la ruta de instalación antes de volver a ejecutar el instalador. No abras dos revisiones a la vez.
 
 La portable conserva el perfil en Datos, junto al motor. Conserva toda la carpeta para uso personal. Para compartir, usa únicamente el ZIP original sin inicializar. Consulta [datos locales](DATOS.md) y [avisos de terceros](THIRD_PARTY.md).
+
+## Si se desconecta el HDMI durante un video
+
+La salida se cierra y el video se detiene. Mantén abierta la consola y reconecta la TV en modo Extender. Comprueba la pantalla indicada en el diálogo. Si hay varias, elige el destino. **Continuar** abre la salida y reproduce desde el tiempo guardado. **Reproducir desde el inicio** vuelve a cero. **Cancelar** o Esc descarta el punto y mantiene la salida cerrada.
+
+La posición se guarda solo en esta sesión, también si el video estaba pausado. Al elegir continuar se inicia la reproducción. El archivo debe seguir en su ubicación. Si no permite saltar a otro punto, utiliza el inicio. F6, abrir otra salida o iniciar otro medio cancela la recuperación. Faltan pruebas con una desconexión física de esta revisión.
 
 ## Comprobación antes del culto
 
