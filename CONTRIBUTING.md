@@ -1,6 +1,6 @@
 # Cómo colaborar
 
-Esta beta está en revisión. Hasta definir la licencia y los términos de contribución, prioriza informes y propuestas sin parches ni materiales de terceros.
+Esta beta está en revisión. El código propio se distribuye bajo GPL-3.0-only. Aporta solo cambios que puedas ofrecer bajo estos términos y excluye materiales privados o de terceros sin autorización.
 
 1. Describe el flujo que quieres mejorar y qué debe permanecer en pantalla.
 2. Reproduce el problema en Ensayo en ventana con datos ficticios. No compartas programas, bases o capturas reales.

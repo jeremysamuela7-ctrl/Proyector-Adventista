@@ -4,7 +4,7 @@ Las etapas indican prioridades. No representan versiones publicadas ni fechas pr
 
 ## Antes de una beta pública de fuentes
 
-- Aprobar titularidad, licencia, contacto privado y archivos exactos.
+- Verificar titularidad, avisos de terceros, contacto privado y archivos exactos.
 - Verificar una instalación de las fuentes desde el ZIP en otra computadora Windows x64.
 - Mantener separadas las bibliotecas del usuario y las imágenes de ensayo.
 

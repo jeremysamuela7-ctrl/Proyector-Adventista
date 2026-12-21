@@ -1,5 +1,15 @@
 # Registro de cambios
 
+## 0.16.0b3 · R3-F1 · Candidata para Windows x64
+
+- F1 y Ayuda abren el manual local con capturas, PDF y culto de ensayo. Esc vuelve a la consola.
+- Se incluyen los avisos de Qt, FFmpeg y zlib en Licencias y créditos. La compilación comprueba los avisos y el manual en los paquetes.
+- El ZIP de fuentes incluye la documentación y la galería. La automatización de Windows comprueba la misma compilación que se utiliza en local.
+
+- Miniaturas y ondas de audio con Qt. El motor se prepara con cuatro descargas y conserva los perfiles anteriores.
+
+- GPL-3.0-only para el código original, lanzadores de Windows, selección de Qt y avisos sin conexión.
+
 ## 0.16.0b2
 
 - Texto en 4K para destinos UHD, menos escalados en consola y protección de negro durante la carga de video.

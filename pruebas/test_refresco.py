@@ -78,3 +78,26 @@ def test_perdida_destino(aplicacion, tmp_path):
         assert c.salida.isVisible() and c.sesion.negro
     finally:
         c.close()
+
+
+def test_uhd_descarta_atrasados_y_respeta_negro(aplicacion, tmp_path):
+    c = Consola(tmp_path / "uhd.json")
+    try:
+        c.enviar()
+        c.recurso = "prueba.mp4"
+        c.origen_video = c.actividades.actual
+        for color in (Qt.red, Qt.blue, Qt.green):
+            imagen = QImage(2048, 1080, QImage.Format_RGB32)
+            imagen.fill(color)
+            c.recibir_video(QVideoFrame(imagen))
+        assert c.pulso_uhd.isActive()
+        c.ocultar(True)
+        c.entregar_uhd()
+        assert c.salida.imagen.toImage().pixelColor(1, 1) == Qt.black
+        c.ocultar(False)
+        assert c.salida.imagen.toImage().pixelColor(1, 1) == Qt.green
+        c.recibir_video(QVideoFrame(imagen))
+        c.estado_medio(c.reproductor.PlaybackState.StoppedState)
+        assert c.ultimo_uhd is None and not c.pulso_uhd.isActive()
+    finally:
+        c.close()

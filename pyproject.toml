@@ -1,9 +1,9 @@
 [project]
+license = "GPL-3.0-only"
 name = "proyector-adventista"
-version = "0.16.0b2"
+version = "0.16.0b3"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-    "imageio-ffmpeg>=0.8.2",
     "pyside6-addons==6.12.1",
     "PySide6-Essentials==6.12.1",
 ]

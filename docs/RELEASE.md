@@ -1,22 +1,50 @@
-# Notas de la candidata v0.16.0-beta.2
+# Proyector Adventista · Beta 3 R3-F1
 
-Versión de Python 0.16.0b2. Objetivo inicial de distribución: **código fuente para Windows x64**. Las versiones empaquetadas permanecen en revisión privada. No hay publicación ni instalador firmado.
+Candidata para Windows x64 · 0.16.0b3 · etiqueta propuesta `v0.16.0-beta.3`
 
-La beta usa un perfil independiente. No busca ni migra archivos de instalaciones anteriores. Se inicia con referencias sintéticas DEMO si no hay una base compatible y válida. Consulta [Datos](DATOS.md) y [Cambios](../CHANGELOG.md).
+Esta beta está destinada a ensayos. Incluye el manual sin conexión con **F1**, un culto de 18 actividades, vistas previas multimedia con Qt y avisos de terceros en **Ajustes → Licencias y créditos**. No contiene traducciones bíblicas comerciales, letras ni pistas del himnario.
 
-## Compilación de ensayo
+## Qué descargar
 
-Desde un entorno virtual de Windows x64 activo, instalado según el README, usa una carpeta de destino nueva.
+| Archivo | Uso |
+| --- | --- |
+| Proyector-Adventista-Setup-x64.exe | Instalación por usuario y acceso directo. |
+| Proyector-Adventista-Portable-x64.zip | Prueba aislada. Extrae todo en una carpeta nueva con escritura y ejecuta ProyectorAdventista.exe. |
+| Proyector-Adventista-0.16.0b3-fuentes.zip | Fuentes, pruebas, manual y herramientas para reconstruir los lanzadores. |
+| SHA256SUMS.txt | Huellas de los tres archivos anteriores. |
+
+Los lanzadores **no tienen firma digital**. Comprueba el origen y compara la huella con la línea correspondiente de SHA256SUMS.txt de la misma compilación. Si difiere, no abras el archivo. La suma verifica integridad y por sí sola no acredita la identidad del autor.
 
 ~~~powershell
-python -m pip install pyinstaller==6.22.3
-python scripts/compilar.py dist
-python scripts/empaquetar_instalador.py dist
-Get-FileHash dist\ProyectorAdventistaBeta-win64.zip -Algorithm SHA256
+Get-FileHash .\Proyector-Adventista-Setup-x64.exe -Algorithm SHA256
+Get-FileHash .\Proyector-Adventista-Portable-x64.zip -Algorithm SHA256
 ~~~
 
-La primera orden de compilación genera una carpeta ejecutable, su ZIP y SHA256SUMS.txt. La segunda genera InstalarBeta.exe. El instalador requiere el ZIP contiguo de la misma compilación. Comprueba su huella y solicita confirmación antes de extraerlo en una carpeta versionada bajo %LOCALAPPDATA%\Programs\ProyectorAdventistaBeta. No reemplaza versiones anteriores. Para retirar la instalación de prueba, cierra la aplicación y retira únicamente esa carpeta de versión. El perfil de datos permanece separado.
+## Instalación y datos
 
-La versión portable permite ejecutar el programa desde la carpeta extraída, pero escribe el perfil en Windows. El hash permite comprobar integridad, no autentica al autor. No redistribuyas estos paquetes sin revisar [los requisitos de terceros](THIRD_PARTY.md).
+La primera preparación requiere internet, unos 140 MB de descarga y 1 GB libre. Se comprueban cuatro descargas mediante [huellas fijas](../scripts/windows/dependencias.lock). No hace falta instalar Python por separado. Después puedes trabajar sin conexión con contenido local.
 
-La automatización de Windows ejecuta pruebas en cambios y solicitudes de integración. La compilación requiere ejecución manual del flujo. No contiene pasos de publicación ni de carga de binarios.
+El instalador usa `%LOCALAPPDATA%\Programs\ProyectorAdventistaBeta\0.16.0b3-r3-f1` y comparte el perfil beta de Windows. Si ya existe esa revisión, ofrece abrirla y no sustituye el motor. Para probar una recompilación usa una portable en una carpeta nueva. Para sustituir una instalación de ensayo, cierra la aplicación y conserva una copia del perfil y de la carpeta anterior fuera de la ruta de instalación antes de volver a ejecutar el instalador. No abras dos revisiones a la vez.
+
+La portable conserva el perfil en Datos, junto al motor. Conserva toda la carpeta para uso personal. Para compartir, usa únicamente el ZIP original sin inicializar. Consulta [datos locales](DATOS.md) y [avisos de terceros](THIRD_PARTY.md).
+
+## Comprobación antes del culto
+
+1. Abre F1, guarda el ejemplo, cierra con Esc y ábrelo con Ctrl+O. Elige Ensayo en ventana.
+2. Proyecta la bienvenida. Prepara la actividad siguiente y verifica que la salida se mantiene. F9 congela la imagen y F8 alterna negro. El audio puede continuar. F6 detiene la reproducción.
+3. En Windows usa Extender y revisa el destino antes de enviar contenido. Cerrar la salida puede mostrar el escritorio.
+
+Siguen pendientes la validación física de HDMI y 4K, las capturas de Brave y PowerPoint en el equipo de uso, una sesión de 90 minutos y la instalación en otra PC. Los códecs y las ventanas protegidas dependen del sistema.
+
+## Reconstrucción local
+
+Desde las fuentes en Windows x64 con Python 3.13 y el compilador de .NET Framework, usa un destino que todavía no exista. Para instalar las dependencias de prueba sigue el [README](../README.md).
+
+~~~powershell
+python -m pip install --require-hashes -r requirements.txt
+python -m pip install pytest==9.2.0
+python -m pytest -q
+python scripts/windows/compilar.py dist
+~~~
+
+El flujo de Windows ejecuta estas pruebas y verifica los paquetes sin publicarlos. Los scripts históricos de PyInstaller no producen esta distribución. Las huellas deben regenerarse en cada compilación.

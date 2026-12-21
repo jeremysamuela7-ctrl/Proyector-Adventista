@@ -59,6 +59,13 @@ class Espacio(QObject):
         ajustes = QPushButton("Ajustes")
         ajustes.clicked.connect(self.ajustes)
         superior.addWidget(ajustes)
+        from PySide6.QtGui import QShortcut
+        ayuda = QPushButton("Ayuda")
+        ayuda.setToolTip("Manual de usuario (F1)")
+        ayuda.clicked.connect(self.abrir_manual)
+        superior.addWidget(ayuda)
+        QShortcut("F1", c, self.abrir_manual)
+        self.manual = None
         grid.addLayout(superior, 0, 0)
         self.barra = QWidget()
         fila = QHBoxLayout(self.barra)
@@ -169,6 +176,14 @@ class Espacio(QObject):
         self.aplicar()
         self.guardar()
 
+    def abrir_manual(self):
+        if self.manual is None:
+            from interfaz.manual import Manual
+            self.manual = Manual(self.c)
+        self.manual.showNormal()
+        self.manual.raise_()
+        self.manual.activateWindow()
+
     def ajustes(self):
         ventana = QDialog(self.c)
         ventana.setWindowTitle("Ajustes · Apariencia")
@@ -184,6 +199,10 @@ class Espacio(QObject):
         caja.addWidget(QLabel("Arrastra los divisores en la consola. Cada opción\nrecuerda sus propios tamaños y la posición de la barra."))
         restaurar = QPushButton("Restablecer esta distribución")
         caja.addWidget(restaurar)
+        from interfaz.licencias import mostrar_licencias
+        creditos = QPushButton("Licencias y créditos")
+        creditos.clicked.connect(lambda: mostrar_licencias(ventana))
+        caja.addWidget(creditos)
         fila = QHBoxLayout()
         caja.addLayout(fila)
         cancelar = QPushButton("Cancelar")

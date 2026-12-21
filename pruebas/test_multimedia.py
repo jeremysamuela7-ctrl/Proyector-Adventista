@@ -1,10 +1,31 @@
-import subprocess
+import struct
 import wave
-from imageio_ffmpeg import get_ffmpeg_exe
+from PySide6.QtCore import QBuffer, QIODevice
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
 from PySide6.QtTest import QTest
 from app import Consola
+
+
+def video_ensayo(ruta):
+    """AVI MJPEG sintético de cinco segundos sin herramientas externas."""
+    def bloque(tag, datos):
+        return tag + struct.pack("<I", len(datos)) + datos + bytes(len(datos) % 2)
+
+    foto = QPixmap(320, 180)
+    foto.fill(Qt.blue)
+    salida = QBuffer()
+    salida.open(QIODevice.WriteOnly)
+    assert foto.save(salida, "JPEG")
+    jpg = bytes(salida.data())
+    frame = bloque(b"00dc", jpg)
+    avih = struct.pack("<14I", 83333, len(frame)*12, 0, 16, 60, 0, 1, len(frame), 320, 180, 0, 0, 0, 0)
+    strh = struct.pack("<4s4sIHH8I4h", b"vids", b"MJPG", 0, 0, 0, 0, 1, 12, 0, 60, len(frame), 0xffffffff, 0, 0, 0, 320, 180)
+    strf = struct.pack("<IiiHH4s5I", 40, 320, 180, 1, 24, b"MJPG", 320*180*3, 0, 0, 0, 0)
+    stream = bloque(b"LIST", b"strl"+bloque(b"strh", strh)+bloque(b"strf", strf))
+    header = bloque(b"LIST", b"hdrl"+bloque(b"avih", avih)+stream)
+    indice = b"".join(struct.pack("<4sIII", b"00dc", 16, 4+i*len(frame), len(jpg)) for i in range(60))
+    ruta.write_bytes(bloque(b"RIFF", b"AVI "+header+bloque(b"LIST", b"movi"+frame*60)+bloque(b"idx1", indice)))
 
 
 def esperar(condicion):
@@ -19,16 +40,14 @@ def test_biblioteca(aplicacion,tmp_path):
     ruta=tmp_path/"programa.json"
     foto=tmp_path/"Día.png"
     pista=tmp_path/"Silencio.wav"
-    video=tmp_path/"Especial.mp4"
+    video=tmp_path/"Especial.avi"
     pix=QPixmap(120,240)
     pix.fill(Qt.green)
     assert pix.save(str(foto))
     with wave.open(str(pista),"wb") as wav:
         wav.setparams((1,2,8000,0,"NONE",""))
         wav.writeframes(bytes(80000))
-    subprocess.run([get_ffmpeg_exe(),"-loglevel","error","-f","lavfi","-i",
-                    "color=blue:s=320x180:r=12:d=5","-c:v","mpeg4",str(video)],
-                   check=True,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+    video_ensayo(video)
     c=Consola(ruta)
     c.show()
     c.enviar()

@@ -5,8 +5,8 @@ from PySide6.QtCore import QSignalBlocker
 from hashlib import sha256
 from pathlib import Path
 import json
-from imageio_ffmpeg import get_ffmpeg_exe
-from PySide6.QtCore import QProcess, QTimer, QSize, Qt, Signal
+from interfaz.miniaturas import Miniatura
+from PySide6.QtCore import QTimer, QSize, Qt, Signal
 from PySide6.QtGui import QIcon, QPixmap, QImageReader
 from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QLineEdit,QPushButton,
     QListWidget,QListWidgetItem,QComboBox,QLabel,QFileDialog,QSizePolicy,QStyle)
@@ -127,11 +127,7 @@ class Biblioteca(QWidget):
         self.cola = OrderedDict()
         self.visibles = {}
         self.activo = None
-        self.ff = QProcess(self)
-        self.ff.finished.connect(self.terminado)
-        self.ff.errorOccurred.connect(self.error)
-        self.limite = QTimer(self,singleShot=True,interval=15000)
-        self.limite.timeout.connect(self.ff.kill)
+        self.tarea = None
         caja = QVBoxLayout(self)
         caja.setContentsMargins(0,0,0,0)
         fila = QHBoxLayout()
@@ -292,7 +288,7 @@ class Biblioteca(QWidget):
         if self.ruta:
             try:
                 stat = Path(r).stat()
-                clave = sha256(f"{r}|{stat.st_size}|{stat.st_mtime_ns}".encode()).hexdigest()
+                clave = sha256(f"qt3|{r}|{stat.st_size}|{stat.st_mtime_ns}".encode()).hexdigest()
                 self.archivo_cache = self.ruta.parent/"miniaturas"/(clave+".png")
                 if self.archivo_cache.exists():
                     pix = QPixmap(str(self.archivo_cache))
@@ -303,26 +299,14 @@ class Biblioteca(QWidget):
                         return
             except OSError:
                 pass
-        args = ["-nostdin","-loglevel","error","-protocol_whitelist","file,pipe","-i",r]
-        if tipo(r)=="Audio":
-            args += ["-filter_complex","atrim=duration=30,showwavespic=s=480x240:colors=0x56ddbc"]
-        else:
-            vf = "thumbnail=24," if tipo(r)=="Video" else ""
-            args += ["-vf", "scale=480:270:force_original_aspect_ratio=decrease,"+vf+"setsar=1"]
-        args += ["-frames:v","1","-f","image2pipe","-vcodec","png","pipe:1"]
-        self.limite.start()
-        self.ff.start(get_ffmpeg_exe(),args)
+        self.tarea = Miniatura(self)
+        self.tarea.lista.connect(self.terminado)
+        self.tarea.iniciar(r, tipo(r))
 
-    def error(self, codigo):
-        if codigo==QProcess.FailedToStart:
-            self.terminado()
-
-    def terminado(self,*_):
-        self.limite.stop()
-        r,self.activo = self.activo,None
-        pix = QPixmap()
-        self.ff.readAllStandardError()
-        if r and pix.loadFromData(self.ff.readAllStandardOutput()):
+    def terminado(self, pix):
+        self.tarea = None
+        r, self.activo = self.activo, None
+        if r and not pix.isNull():
             if self.archivo_cache:
                 try:
                     self.archivo_cache.parent.mkdir(parents=True,exist_ok=True)
@@ -343,6 +327,7 @@ class Biblioteca(QWidget):
 
     def cerrar(self):
         self.cola.clear()
-        if self.ff.state()!=QProcess.NotRunning:
-            self.ff.kill()
-            self.ff.waitForFinished(1500)
+        if self.tarea:
+            self.tarea.cancelar()
+            self.tarea = None
+        self.activo = None

@@ -1,12 +1,25 @@
 # Proyector Adventista
 
+Pulsa **F1** o selecciona **Ayuda** en la consola para consultar el manual sin conexión, guardar el culto de ensayo o abrir el PDF en el lector del sistema. **Esc** cierra la ayuda.
+
 [English](README.en.md) · [Galería](docs/screenshots/README.md) · [Cambios](CHANGELOG.md) · [Próximas versiones](ROADMAP.md)
+
+[Manual del operador](docs/manual/README.md) · [PDF](docs/manual/Manual-Proyector-Adventista-R3.pdf) · [Culto de ensayo](docs/manual/Culto-de-ensayo.culto)
 
 ![Programa del culto, vista previa y monitor de salida](docs/screenshots/portada.png)
 
-**Beta 0.16.0b2 para Windows x64.** Consola en español para preparar el siguiente elemento de un culto mientras la congregación sigue viendo la salida actual. Funciona sin conexión después de instalar las dependencias y preparar los recursos locales.
+**Beta 0.16.0b3 R3-F1 para Windows x64.** Consola en español para preparar el siguiente elemento de un culto mientras la congregación sigue viendo la salida actual. Funciona sin conexión después de instalar las dependencias y preparar los recursos locales.
 
 > Esta edición empieza con datos de ensayo. La Biblia DEMO contiene frases de prueba que no son Escritura. El Himnario ofrece posiciones numeradas vacías. No incluye traducciones bíblicas, catálogo editorial, letras, pistas ni programas personales. Usa únicamente recursos propios o autorizados.
+
+## Windows x64 sin instalar Python
+
+Elige un paquete de la misma revisión y verifica su [suma SHA-256](docs/RELEASE.md) antes de abrirlo. Los lanzadores están sin firma digital. La primera preparación requiere internet, unos 140 MB de descarga y 1 GB libre.
+
+- **Equipo habitual**. Ejecuta `Proyector-Adventista-Setup-x64.exe` y confirma la instalación para tu usuario. Si ya tienes una R3-F1 de prueba, consulta las notas antes de instalar.
+- **Prueba independiente**. Extrae `Proyector-Adventista-Portable-x64.zip` en una carpeta nueva con permisos de escritura. Abre `ProyectorAdventista.exe`. Conserva la carpeta completa, incluidos Motor y Datos.
+
+Ensaya antes de usarla en el culto. F1 abre el manual sin cambiar la salida.
 
 ## Instalación desde el código
 
@@ -46,4 +59,4 @@ En **Captura** selecciona una ventana, inspecciona su vista previa y pulsa Proye
 
 [Notas de la beta](docs/RELEASE.md) · [Pruebas y contribuciones](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Dependencias y licencias](docs/THIRD_PARTY.md)
 
-La licencia del código propio está pendiente de decisión. Este borrador no concede una licencia de redistribución de código o contenido.
+El código original y los lanzadores se ofrecen gratuitamente bajo [GNU GPL versión 3 exclusivamente](LICENSE), sin garantía. Las dependencias y los materiales de culto conservan sus propios derechos. Consulta [los avisos](docs/THIRD_PARTY.md) y **Ajustes → Licencias y créditos**.

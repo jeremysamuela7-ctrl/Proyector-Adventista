@@ -4,9 +4,18 @@
 
 ![Service schedule, preview and output monitor](docs/screenshots/portada.png)
 
-**Windows x64 beta 0.16.0b2.** A Spanish-language church projection console built with Python and PySide6. Prepare the next item while the audience continues to see the current output. After installation, local content can be used offline.
+**Windows x64 beta 0.16.0b3 R3-F1.** A Spanish-language church projection console built with Python and PySide6. Prepare the next item while the audience continues to see the current output. After installation, local content can be used offline.
 
 **Demo content only.** Bible DEMO shows synthetic test sentences, not Scripture. The hymnal starts with numbered slots. No Bible translation, published hymn catalog, lyrics, recordings or personal service files are provided. Only use your own or authorized resources.
+
+## Windows x64 without installing Python
+
+Check the [SHA-256 digest](docs/RELEASE.md) before launching. Both launchers are unsigned. First setup needs internet, about 140 MB of downloads and 1 GB of free space.
+
+- **Regular use**. Run `Proyector-Adventista-Setup-x64.exe` to install for your Windows account. An existing R3-F1 installation will be reopened.
+- **Isolated rehearsal**. Extract `Proyector-Adventista-Portable-x64.zip` into a fresh writable folder and run `ProyectorAdventista.exe`. Keep Motor and Datos with the launcher.
+
+Press **F1** or select **Ayuda** for the offline [Spanish manual](docs/manual/README.md), PDF and rehearsal file. Esc closes help without changing the output.
 
 ## Install from source
 
@@ -39,4 +48,4 @@ Text uses a 1920 × 1080 layout and renders at 4K on outputs of at least 3840 ×
 
 [Roadmap](ROADMAP.md) · [Security](SECURITY.md) · [Dependencies](docs/THIRD_PARTY.md)
 
-The project license is pending approval. This draft grants no redistribution license for the application or third-party content.
+Original code and launchers are available free of charge under [GNU GPL version 3 only](LICENSE), without warranty. Dependencies and worship materials retain their own terms.

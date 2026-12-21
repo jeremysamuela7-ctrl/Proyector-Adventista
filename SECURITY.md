@@ -1,6 +1,6 @@
 # Seguridad y privacidad
 
-La candidata 0.16.0b2 está en evaluación. No hay un compromiso de soporte para ediciones personales anteriores.
+La candidata 0.16.0b3 está en evaluación. No hay un compromiso de soporte para ediciones personales anteriores.
 
 Si la instalación comparte una ventana inesperada, usa F8 para ocultar la imagen, detén la reproducción con F6 y verifica el destino antes de continuar. Comprueba el modo Extender y desactiva notificaciones. Cerrar la ventana de salida puede revelar el escritorio.
 

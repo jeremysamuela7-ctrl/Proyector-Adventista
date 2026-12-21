@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QSizePolicy
 from pathlib import Path
-from PySide6.QtCore import Qt, QSize, QUrl
+from PySide6.QtCore import Qt, QSize, QUrl, QTimer
 from PySide6.QtGui import QIcon, QShortcut, QPixmap
 from PySide6.QtMultimedia import QMediaPlayer, QAudioOutput, QVideoSink
 from interfaz.multimedia import Biblioteca,Vista,imagen,tipo
@@ -36,7 +36,10 @@ class ControlMultimedia:
         self.reproductor.setAudioOutput(self.altavoz)
         self.video = QVideoSink(self)
         self.reproductor.setVideoSink(self.video)
-        self.video.videoFrameChanged.connect(self.cuadro)
+        self.ultimo_uhd = None
+        self.pulso_uhd = QTimer(self, singleShot=True, interval=1)
+        self.pulso_uhd.timeout.connect(self.entregar_uhd)
+        self.video.videoFrameChanged.connect(self.recibir_video)
         self.reproductor.playbackStateChanged.connect(self.estado_medio)
         self.reproductor.errorOccurred.connect(self.error_medio)
         self.reproductor.mediaStatusChanged.connect(self.estado_carga)
@@ -178,6 +181,29 @@ class ControlMultimedia:
         self.sesion.negro = self.negro_manual
         self.actualizar()
 
+    def recibir_video(self, frame):
+        if not frame.isValid() or not self.recurso or tipo(self.recurso) != "Video":
+            return
+        # Si la conversión de un cuadro UHD tarda más que su intervalo, conservar
+        # solo el más reciente. El primer cuadro y los formatos HD son inmediatos.
+        if frame.width() * frame.height() > 1920 * 1080 and self.visual == "Video":
+            self.ultimo_uhd = frame
+            if not self.pulso_uhd.isActive():
+                self.pulso_uhd.start()
+            return
+        self.descartar_uhd()
+        self.cuadro(frame)
+
+    def descartar_uhd(self):
+        self.pulso_uhd.stop()
+        self.ultimo_uhd = None
+
+    def entregar_uhd(self):
+        frame = self.ultimo_uhd
+        self.descartar_uhd()
+        if frame is not None:
+            self.cuadro(frame)
+
     def cuadro(self,frame):
         if not self.salida.isVisible() or self.pantallas.bloqueada:
             return
@@ -197,6 +223,10 @@ class ControlMultimedia:
 
     def estado_medio(self,estado):
         if estado==QMediaPlayer.StoppedState:
+            if self.reproductor.mediaStatus() == QMediaPlayer.EndOfMedia:
+                self.entregar_uhd()
+            else:
+                self.descartar_uhd()
             self.recurso=""
             if self.visual=="Video":
                 self.visual="Fotograma"

@@ -14,11 +14,11 @@ if sys.platform != "win32" or platform.machine().lower() not in ("amd64", "x86_6
 destino.mkdir(parents=True, exist_ok=False)
 tmp = destino / "build"
 subprocess.run([sys.executable, "-m", "PyInstaller", "--windowed", "--onedir",
-                "--noupx", "--name", nombre, "--collect-all", "imageio_ffmpeg",
+                "--add-data", str(base / "docs/manual") + ";docs/manual", "--noupx", "--name", nombre,
                 "--distpath", destino, "--specpath", tmp, "--workpath", tmp,
                 base / "app.py"], cwd=base, check=True)
 carpeta = destino / nombre
-if not any(carpeta.rglob("ffmpeg*.exe")):
+if not any(carpeta.rglob("ffmpegmediaplugin.dll")):
     raise SystemExit("Falta FFmpeg")
 zip_ruta = destino / (nombre + "-win64.zip")
 with zipfile.ZipFile(zip_ruta, "x", zipfile.ZIP_DEFLATED, compresslevel=4) as z:
