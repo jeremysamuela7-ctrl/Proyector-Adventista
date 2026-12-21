@@ -563,9 +563,21 @@ class Consola(ControlCaptura, Planificador, ControlMultimedia, QWidget):
         super().closeEvent(evento)
 
 
+def configurar_icono(app):
+    from pathlib import Path
+    from PySide6.QtGui import QIcon
+
+    app.setWindowIcon(QIcon(str(Path(__file__).resolve().parent / "recursos" / "proyector.ico")))
+
+
 def main():
+    import sys
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("ProyectorAdventista.Beta")
     app = QApplication([])
     app.setApplicationName("ProyectorAdventistaBeta")
+    configurar_icono(app)
     consola = Consola(programa.ruta_local())
     consola.show()
     return app.exec()

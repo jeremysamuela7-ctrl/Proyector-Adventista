@@ -24,7 +24,7 @@ Get-FileHash .\Proyector-Adventista-Portable-x64.zip -Algorithm SHA256
 
 La primera preparación requiere internet, unos 140 MB de descarga y 1 GB libre. Se comprueban cuatro descargas mediante [huellas fijas](../scripts/windows/dependencias.lock). No hace falta instalar Python por separado. Después puedes trabajar sin conexión con contenido local.
 
-El instalador usa `%LOCALAPPDATA%\Programs\ProyectorAdventistaBeta\0.16.0b3-r3-f2` y comparte el perfil beta de Windows. Si ya existe esa revisión, ofrece abrirla y no sustituye el motor. Para probar una recompilación usa una portable en una carpeta nueva. Para sustituir una instalación de ensayo, cierra la aplicación y conserva una copia del perfil y de la carpeta anterior fuera de la ruta de instalación antes de volver a ejecutar el instalador. No abras dos revisiones a la vez.
+El instalador usa `%LOCALAPPDATA%\Programs\ProyectorAdventistaBeta\0.16.0b3-r3-f2-icono` y comparte el perfil beta de Windows. Si ya existe esa misma compilación con icono, ofrece abrirla y no sustituye el motor. Para probar una recompilación usa una portable en una carpeta nueva. Para sustituir una instalación de ensayo, cierra la aplicación y conserva una copia del perfil y de la carpeta anterior fuera de la ruta de instalación antes de volver a ejecutar el instalador. No abras dos revisiones a la vez.
 
 La portable conserva el perfil en Datos, junto al motor. Conserva toda la carpeta para uso personal. Para compartir, usa únicamente el ZIP original sin inicializar. Consulta [datos locales](DATOS.md) y [avisos de terceros](THIRD_PARTY.md).
 

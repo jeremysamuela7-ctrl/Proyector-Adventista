@@ -57,6 +57,8 @@ documentos = [raiz/n for n in (
     "docs/screenshots/programa.png",
     "docs/screenshots/recorrido.gif",
 )]
+icono = raiz / "recursos/proyector.ico"
+recursos += [icono, raiz / "recursos/proyector.svg"]
 recursos += manual
 faltantes = [str(p.relative_to(raiz)) for p in recursos + documentos if not p.is_file() or not p.stat().st_size]
 if faltantes:
@@ -73,7 +75,7 @@ with tempfile.TemporaryDirectory() as tmp:
     exe = Path(tmp)/"ProyectorAdventista.exe"
     for salida, modo in [(instalador,"SETUP"), (exe,"PORTABLE")]:
         subprocess.run([csc,"/nologo","/codepage:65001","/platform:x64","/target:winexe",
-            "/optimize+", "/r:System.IO.Compression.dll","/r:System.IO.Compression.FileSystem.dll",
+            "/win32icon:"+str(icono), "/r:System.Drawing.dll", "/optimize+", "/r:System.IO.Compression.dll","/r:System.IO.Compression.FileSystem.dll",
             "/define:"+modo, "/out:"+str(salida), "/resource:"+str(app)+",app",
             "/resource:dependencias.lock,lista","Inicio.cs"],cwd=base,check=True)
     with ZipFile(portable,"w",ZIP_DEFLATED) as z:

@@ -14,6 +14,8 @@ if sys.platform != "win32" or platform.machine().lower() not in ("amd64", "x86_6
 destino.mkdir(parents=True, exist_ok=False)
 tmp = destino / "build"
 subprocess.run([sys.executable, "-m", "PyInstaller", "--windowed", "--onedir",
+                "--icon", str(base / "recursos/proyector.ico"),
+                "--add-data", str(base / "recursos/proyector.ico") + ";recursos",
                 "--add-data", str(base / "docs/manual") + ";docs/manual", "--noupx", "--name", nombre,
                 "--distpath", destino, "--specpath", tmp, "--workpath", tmp,
                 base / "app.py"], cwd=base, check=True)

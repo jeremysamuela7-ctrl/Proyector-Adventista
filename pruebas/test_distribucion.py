@@ -22,7 +22,7 @@ def test_avisos_obligatorios(nombre, tmp_path):
     script = tmp_path / "scripts/windows/compilar.py"
     script.parent.mkdir(parents=True)
     shutil.copyfile(RAIZ / "scripts/windows/compilar.py", script)
-    for carpeta in ("docs", "LICENSES", "scripts/windows"):
+    for carpeta in ("docs", "LICENSES", "scripts/windows", "recursos"):
         shutil.copytree(RAIZ / carpeta, tmp_path / carpeta, dirs_exist_ok=True)
     for archivo in ("LICENSE", "README.md", "README.en.md", "ROADMAP.md", "CHANGELOG.md",
                     "CONTRIBUTING.md", "SECURITY.md", "requirements.txt", "pyproject.toml", "uv.lock"):
@@ -48,3 +48,17 @@ def test_distribucion_windows(tmp_path):
             if "fuentes" in archivo:
                 for ruta in ("README.md", "docs/DATOS.md", "docs/screenshots/portada.png"):
                     assert z.read(ruta) == (RAIZ / ruta).read_bytes()
+
+
+def test_icono_windows(aplicacion):
+    from app import configurar_icono
+    from PySide6.QtWidgets import QWidget
+    anterior = aplicacion.windowIcon()
+    try:
+        configurar_icono(aplicacion)
+        ventana = QWidget()
+        icono = ventana.windowIcon()
+        assert {16, 32, 48, 256} <= {s.width() for s in icono.availableSizes()}
+        assert not icono.pixmap(32, 32).isNull()
+    finally:
+        aplicacion.setWindowIcon(anterior)

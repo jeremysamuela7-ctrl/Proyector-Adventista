@@ -12,9 +12,9 @@ using System.Threading.Tasks;
 [assembly:AssemblyVersion("0.16.0.3")]
 
 class Inicio {
-    const string Titulo = "Proyector Adventista · Beta 3 R3 F2";
+    const string Titulo = "Proyector Adventista · Beta 3 R3 F2 · Icono";
     const string Nombre = "ProyectorAdventista.exe";
-    const string Motor = "Motor-0.16.0b3-r3-f2";
+    const string Motor = "Motor-0.16.0b3-r3-f2-icono";
     static Stream Recurso(string nombre) {
         return Assembly.GetExecutingAssembly().GetManifestResourceStream(nombre);
     }
@@ -116,7 +116,7 @@ class Inicio {
             }
             if (instalar) {
                 File.Copy(Assembly.GetExecutingAssembly().Location, Path.Combine(tmp, Nombre));
-                Finalizar(tmp, Path.Combine(raiz, "0.16.0b3-r3-f2"));
+                Finalizar(tmp, Path.Combine(raiz, "0.16.0b3-r3-f2-icono"));
             } else {
                 Finalizar(motor, Path.Combine(raiz, Motor));
             }
@@ -142,6 +142,7 @@ class Inicio {
         dynamic enlace = shell.CreateShortcut(Path.Combine(programas, Titulo+".lnk"));
         enlace.TargetPath = Path.Combine(carpeta, Nombre);
         enlace.WorkingDirectory = carpeta;
+        enlace.IconLocation = Path.Combine(carpeta, Nombre) + ",0";
         enlace.Save();
     }
 
@@ -157,7 +158,7 @@ class Inicio {
 #endif
             string local = AppDomain.CurrentDomain.BaseDirectory;
             string raiz = portable ? local : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "ProyectorAdventistaBeta");
-            string destino = portable ? local : Path.Combine(raiz, "0.16.0b3-r3-f2");
+            string destino = portable ? local : Path.Combine(raiz, "0.16.0b3-r3-f2-icono");
             if (File.Exists(Path.Combine(local, Motor, "pythonw.exe")) && (portable || instalado)) {
                 Abrir(local, portable);
                 return;
@@ -171,7 +172,7 @@ class Inicio {
             string mensaje = (portable ? "Preparar la versión portable en " : "Instalar para este usuario en ") + destino +
                 "\n\nPrograma gratuito bajo GNU GPL v3, sin garantía. Qt y FFmpeg tienen licencias propias. Consulta Ajustes > Licencias y créditos.\n\nSe descargarán unos 140 MB de Python y PyPI. Reserva 1 GB libre. Después podrás usar el programa sin conexión.\n\n¿Continuar?";
             if (MessageBox.Show(mensaje, Titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Question)!=DialogResult.Yes) return;
-            using (var ventana = new Form {Text=Titulo, Width=470, Height=145, StartPosition=FormStartPosition.CenterScreen, ControlBox=false}) {
+            using (var ventana = new Form {Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath), Text=Titulo, Width=470, Height=145, StartPosition=FormStartPosition.CenterScreen, ControlBox=false}) {
                 var texto = new Label {Dock=DockStyle.Fill, TextAlign=System.Drawing.ContentAlignment.MiddleCenter};
                 ventana.Controls.Add(texto);
                 ventana.Controls.Add(new ProgressBar {Dock=DockStyle.Bottom, Style=ProgressBarStyle.Marquee});

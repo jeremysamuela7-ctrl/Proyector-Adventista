@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Proyector Adventista</title>
+  <defs>
+    <linearGradient id="noche" x1="0" y1="0" x2=".55" y2="1">
+      <stop stop-color="#116570"/><stop offset="1" stop-color="#0b1936"/>
+    </linearGradient>
+    <linearGradient id="luz" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffe58b"/><stop offset="1" stop-color="#ffac32"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="5" width="246" height="246" rx="56" fill="url(#noche)"/>
+  <path d="M40 130V71Q40 52 59 52H197Q216 52 216 71V130" fill="none" stroke="#61efcf" stroke-width="15" stroke-linecap="round"/>
+  <path d="M108 84Q108 73 118 79L164 106Q174 112 164 118L118 145Q108 151 108 140Z" fill="url(#luz)"/>
+  <path d="M30 164Q81 160 128 195Q175 160 226 164V183Q176 181 128 217Q80 181 30 183Z" fill="#53e5c0"/>
+  <path d="M48 144Q89 143 122 170V195Q85 169 48 170ZM208 144Q167 143 134 170V195Q171 169 208 170Z" fill="#fff"/>
+</svg>
