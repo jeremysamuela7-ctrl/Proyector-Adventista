@@ -1,21 +1,32 @@
 # Proyector Adventista
 
-[Español](README.md) · [Screenshots](docs/screenshots/README.md) · [Release notes](docs/RELEASE.md)
+**Beta 3 · R3-F4 · Windows x64** · [Español](README.md) · [Release notes](https://github.com/jeremysamuela7-ctrl/Proyector-Adventista/releases/tag/v0.16.0-beta.3)
 
-![Service schedule, preview and output monitor](docs/screenshots/portada.png)
+Prepare the next hymn, Bible reading or video while the congregation keeps seeing the current slide. The operator interface and manual are in Spanish.
 
-**Windows x64 beta 0.16.0b3 R3-F4.** A Spanish-language church projection console built with Python and PySide6. Prepare the next item while the audience continues to see the current output. After installation, local content can be used offline.
+## Download Beta 3
 
-**Demo content only.** Bible DEMO shows synthetic test sentences, not Scripture. The hymnal starts with numbered slots. No Bible translation, published hymn catalog, lyrics, recordings or personal service files are provided. Only use your own or authorized resources.
+| Download | How to use it |
+| --- | --- |
+| **[Windows installer (.exe)](https://github.com/jeremysamuela7-ctrl/Proyector-Adventista/releases/download/v0.16.0-beta.3/Proyector-Adventista-Setup-x64.exe)** | Run the installer for your Windows account. |
+| **[Portable version (.zip)](https://github.com/jeremysamuela7-ctrl/Proyector-Adventista/releases/download/v0.16.0-beta.3/Proyector-Adventista-Portable-x64.zip)** | Extract everything into a new folder and run `ProyectorAdventista.exe`. Keep the folder intact. |
+| **[User manual in Spanish (.pdf)](https://github.com/jeremysamuela7-ctrl/Proyector-Adventista/releases/download/v0.16.0-beta.3/Manual-Proyector-Adventista-R3.pdf)** | Follow the illustrated guide, keyboard shortcuts and sample service. Press **F1** for offline help. |
 
-## Windows x64 without installing Python
+No separate Python installation is needed. Both launchers are unsigned. First setup needs internet for about 140 MB of downloads and 1 GB of free space. [Verify SHA-256 checksums](https://github.com/jeremysamuela7-ctrl/Proyector-Adventista/releases/download/v0.16.0-beta.3/SHA256SUMS.txt) · [Source package](https://github.com/jeremysamuela7-ctrl/Proyector-Adventista/releases/download/v0.16.0-beta.3/Proyector-Adventista-0.16.0b3-fuentes.zip)
 
-Check the [SHA-256 digest](docs/RELEASE.md) before launching. Both launchers are unsigned. First setup needs internet, about 140 MB of downloads and 1 GB of free space.
+> This prerelease is for rehearsal. The Bible uses synthetic demo text. The hymnal starts with empty slots. Supply your own authorized texts, lyrics and recordings.
 
-- **Regular use**. Run `Proyector-Adventista-Setup-x64.exe` to install for your Windows account. An existing R3-F4 installation will be reopened.
-- **Isolated rehearsal**. Extract `Proyector-Adventista-Portable-x64.zip` into a fresh writable folder and run `ProyectorAdventista.exe`. Keep Motor and Datos with the launcher.
+## Operator console
 
-Press **F1** or select **Ayuda** for the offline [Spanish manual](docs/manual/README.md), PDF and rehearsal file. Esc closes help without changing the output.
+The opening prayer is ready in the center while the welcome remains on the audience screen. Move the navigation bar to the top, bottom or left in **Ajustes**.
+
+![Service schedule, opening prayer preview and live welcome](docs/manual/img/programa.png)
+
+| Bible · Verse preview | Hymnal · Playback controls |
+| --- | --- |
+| ![Demo verse ready to send](docs/manual/img/biblia.png) | ![Rehearsal hymn and playback controls](docs/manual/img/himnario.png) |
+
+[Full gallery](docs/screenshots/README.md) · [Online manual in Spanish](docs/manual/README.md) · [Sample service](docs/manual/Culto-de-ensayo.culto)
 
 ## Install from source
 
@@ -27,7 +38,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ~~~
 
-Use pythonw.exe for subsequent launches without a console. Alternatively run `uv sync --frozen` followed by `uv run --frozen python app.py`. This source preview does not include test binaries.
+Use pythonw.exe for subsequent launches without a console. Alternatively run `uv sync --frozen` followed by `uv run --frozen python app.py`.
 
 ## Video recovery
 
@@ -52,7 +63,7 @@ Use Windows + P and choose Extend. Check the target before sending. F7 displays 
 
 In **Captura**, review the selected window before sharing. Visible notifications and tabs are also captured. Clicking the enlarged preview activates the original application and freezes a linked live capture first. Use Alt+Tab to return and Esc to exit the enlarged preview. Check the frame before resuming.
 
-Text uses a 1920 × 1080 layout and renders at 4K on outputs of at least 3840 × 2160 physical pixels. Windows 4K output was checked on an LG TV. Visual inspection of the physical panel is still pending. Codec support, protected windows, elevated applications and DPI scaling vary by machine. Physical HDMI reconnection, a full service and clean-machine installation still require testing. Rehearse before live use.
+Text uses a 1920 × 1080 layout and renders at 4K on outputs of at least 3840 × 2160 physical pixels. Windows 4K output was checked on an LG TV. Visual inspection of the physical panel is still pending. Codec support, protected windows, elevated applications and DPI scaling vary by machine. Resuming video after a physical HDMI reconnection, a continuous 90-minute service and installation on another PC still require testing. Rehearse before live use.
 
 [Roadmap](ROADMAP.md) · [Security](SECURITY.md) · [Dependencies](docs/THIRD_PARTY.md)
 

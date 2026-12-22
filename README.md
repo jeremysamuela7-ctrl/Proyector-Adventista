@@ -1,25 +1,32 @@
 # Proyector Adventista
 
-Pulsa **F1** o selecciona **Ayuda** en la consola para consultar el manual sin conexión, guardar el culto de ensayo o abrir el PDF en el lector del sistema. **Esc** cierra la ayuda.
+**Beta 3 · R3-F4 · Windows x64** · [English](README.en.md) · [Notas de lanzamiento](https://github.com/jeremysamuela7-ctrl/Proyector-Adventista/releases/tag/v0.16.0-beta.3)
 
-[English](README.en.md) · [Galería](docs/screenshots/README.md) · [Cambios](CHANGELOG.md) · [Próximas versiones](ROADMAP.md)
+Prepara el siguiente himno, pasaje bíblico o video mientras la congregación sigue viendo el contenido que está en pantalla.
 
-[Manual del operador](docs/manual/README.md) · [PDF](docs/manual/Manual-Proyector-Adventista-R3.pdf) · [Culto de ensayo](docs/manual/Culto-de-ensayo.culto)
+## Descargar la Beta 3
 
-![Programa del culto, vista previa y monitor de salida](docs/screenshots/portada.png)
+| Descarga | Cómo empezar |
+| --- | --- |
+| **[Instalador para Windows (.exe)](https://github.com/jeremysamuela7-ctrl/Proyector-Adventista/releases/download/v0.16.0-beta.3/Proyector-Adventista-Setup-x64.exe)** | Ejecuta el instalador para usar el proyector en tu cuenta de Windows. |
+| **[Versión portable (.zip)](https://github.com/jeremysamuela7-ctrl/Proyector-Adventista/releases/download/v0.16.0-beta.3/Proyector-Adventista-Portable-x64.zip)** | Extrae todo en una carpeta nueva y abre `ProyectorAdventista.exe`. Conserva la carpeta completa. |
+| **[Manual de usuario (.pdf)](https://github.com/jeremysamuela7-ctrl/Proyector-Adventista/releases/download/v0.16.0-beta.3/Manual-Proyector-Adventista-R3.pdf)** | Consulta las capturas, los atajos y un culto de ejemplo. Dentro del programa, pulsa **F1** para abrir la ayuda sin conexión. |
 
-**Beta 0.16.0b3 R3-F4 para Windows x64.** Consola en español para preparar el siguiente elemento de un culto mientras la congregación sigue viendo la salida actual. Funciona sin conexión después de instalar las dependencias y preparar los recursos locales.
+No necesitas instalar Python. La primera preparación requiere internet para descargar unos 140 MB y 1 GB de espacio libre. Los dos lanzadores están sin firma digital. [Consultar sumas SHA-256](https://github.com/jeremysamuela7-ctrl/Proyector-Adventista/releases/download/v0.16.0-beta.3/SHA256SUMS.txt) · [Descargar código fuente](https://github.com/jeremysamuela7-ctrl/Proyector-Adventista/releases/download/v0.16.0-beta.3/Proyector-Adventista-0.16.0b3-fuentes.zip)
 
-> Esta edición empieza con datos de ensayo. La Biblia DEMO contiene frases de prueba que no son Escritura. El Himnario ofrece posiciones numeradas vacías. No incluye traducciones bíblicas, catálogo editorial, letras, pistas ni programas personales. Usa únicamente recursos propios o autorizados.
+> Esta versión preliminar está pensada para ensayos. La Biblia DEMO contiene frases de prueba y el Himnario comienza con espacios vacíos. Cada iglesia debe aportar sus propios textos, letras y grabaciones autorizados.
 
-## Windows x64 sin instalar Python
+## Así se prepara un culto
 
-Elige un paquete de la misma revisión y verifica su [suma SHA-256](docs/RELEASE.md) antes de abrirlo. Los lanzadores están sin firma digital. La primera preparación requiere internet, unos 140 MB de descarga y 1 GB libre.
+En esta captura, la oración inicial ya está preparada en el centro. El monitor de la derecha confirma que la congregación todavía ve la bienvenida. En **Ajustes** puedes colocar la barra arriba, abajo o a la izquierda.
 
-- **Equipo habitual**. Ejecuta `Proyector-Adventista-Setup-x64.exe` y confirma la instalación para tu usuario. Si ya tienes una R3-F4 de prueba, consulta las notas antes de instalar.
-- **Prueba independiente**. Extrae `Proyector-Adventista-Portable-x64.zip` en una carpeta nueva con permisos de escritura. Abre `ProyectorAdventista.exe`. Conserva la carpeta completa, incluidos Motor y Datos.
+![Programa del culto con la oración preparada y la bienvenida en pantalla](docs/manual/img/programa.png)
 
-Ensaya antes de usarla en el culto. F1 abre el manual sin cambiar la salida.
+| Biblia · Vista previa por versículo | Himnario · Estrofas y reproducción |
+| --- | --- |
+| ![Versículo de demostración listo para proyectar](docs/manual/img/biblia.png) | ![Himno de ensayo y controles de la pista](docs/manual/img/himnario.png) |
+
+[Ver todas las capturas](docs/screenshots/README.md) · [Leer el manual en línea](docs/manual/README.md) · [Abrir el culto de ensayo](docs/manual/Culto-de-ensayo.culto)
 
 ## Instalación desde el código
 
@@ -31,7 +38,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ~~~
 
-Para iniciar sin consola en las siguientes ocasiones, usa el mismo comando con pythonw.exe. Alternativamente, con uv instalado, ejecuta `uv sync --frozen` y `uv run --frozen python app.py`. Los binarios de ensayo no forman parte de esta edición de fuentes.
+Para iniciar sin consola en las siguientes ocasiones, usa el mismo comando con pythonw.exe. Alternativamente, con uv instalado, ejecuta `uv sync --frozen` y `uv run --frozen python app.py`.
 
 ## Recuperar un video al reconectar la televisión
 
@@ -62,7 +69,7 @@ En **Captura** selecciona una ventana, inspecciona su vista previa y pulsa Proye
 
 - El diseño del texto se calcula en 1920 × 1080. Al proyectar en una salida de al menos 3840 × 2160 píxeles físicos, las letras se dibujan en 4K. Falta verificar la nitidez en una televisión real.
 - Los códecs, las ventanas protegidas, las aplicaciones elevadas y el escalado de Windows pueden afectar el resultado. No se garantiza capturar todas las aplicaciones.
-- Quedan pendientes pruebas físicas de desconexión HDMI, estabilidad durante un culto completo y una instalación en otro equipo. Ensaya antes de usar la beta en público.
+- Queda por validar la recuperación del punto de reproducción al reconectar físicamente el HDMI, un culto continuo de 90 minutos y la instalación en otra PC. Ensaya antes de usar la beta en público.
 - La interfaz está en español. La versión inglesa corresponde a la documentación.
 
 [Notas de la beta](docs/RELEASE.md) · [Pruebas y contribuciones](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Dependencias y licencias](docs/THIRD_PARTY.md)
