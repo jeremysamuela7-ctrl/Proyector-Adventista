@@ -2,12 +2,13 @@
 import json
 from PySide6.QtCore import Qt, QEvent, QObject, QTimer, QSaveFile, QIODevice
 from PySide6.QtWidgets import (QWidget, QSplitter, QHBoxLayout, QVBoxLayout,
-    QPushButton, QButtonGroup, QDialog, QComboBox, QLabel, QCheckBox, QSizePolicy)
+    QPushButton, QButtonGroup, QDialog, QComboBox, QLabel, QBoxLayout, QSizePolicy)
 
+POSICIONES = ("Arriba", "Abajo", "Izquierda")
 PERFILES = {
-    "A": ("Superior", False, [37, 41, 22]),
-    "B": ("Inferior", True, [37, 41, 22]),
-    "C": ("Biblioteca amplia", False, [43, 35, 22]),
+    "A": ("Superior", "Arriba", [37, 41, 22]),
+    "B": ("Inferior", "Abajo", [37, 41, 22]),
+    "C": ("Biblioteca amplia", "Arriba", [43, 35, 22]),
 }
 
 
@@ -99,7 +100,9 @@ class Espacio(QObject):
         self.paneles = divisor(Qt.Horizontal, izquierda, centro, derecha)
         for panel, minimo in zip((izquierda, centro, derecha), (245, 310, 225)):
             panel.setMinimumWidth(minimo)
-        grid.addWidget(self.paneles, 2, 0)
+        self.cuerpo = QHBoxLayout()
+        self.cuerpo.addWidget(self.paneles, 1)
+        grid.addLayout(self.cuerpo, 2, 0)
         grid.setRowStretch(2, 1)
         pie = QHBoxLayout()
         c.aviso.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
@@ -129,9 +132,14 @@ class Espacio(QObject):
         self.c.solicitar_miniatura()
         self.c.actividades.actualizar()
 
-    def inferior(self, perfil):
-        valor = self.datos.get(perfil, {}).get("abajo")
-        return valor if isinstance(valor, bool) else PERFILES[perfil][1]
+    def posicion(self, perfil):
+        datos = self.datos.get(perfil, {})
+        if datos.get("posicion") in POSICIONES:
+            return datos["posicion"]
+        abajo = datos.get("abajo")
+        if isinstance(abajo, bool):
+            return "Abajo" if abajo else "Arriba"
+        return PERFILES[perfil][1]
 
     def guardar_vista(self, indice):
         self.datos.setdefault(self.perfil, {})["cuadricula"] = bool(indice)
@@ -142,7 +150,15 @@ class Espacio(QObject):
         self.c.biblioteca.vistas.button(int(mosaico)).setChecked(True)
         self.c.biblioteca.lista.cambiar(mosaico)
         self.grid.removeWidget(self.barra)
-        self.grid.addWidget(self.barra, 5 if self.inferior(self.perfil) else 1, 0)
+        self.cuerpo.removeWidget(self.barra)
+        posicion = self.posicion(self.perfil)
+        lateral = posicion == "Izquierda"
+        fila = self.barra.layout()
+        fila.setDirection(QBoxLayout.TopToBottom if lateral else QBoxLayout.LeftToRight)
+        if lateral:
+            self.cuerpo.insertWidget(0, self.barra, 0, Qt.AlignTop)
+        else:
+            self.grid.addWidget(self.barra, 5 if posicion == "Abajo" else 1, 0)
         for clave, barra in self.divisiones.items():
             base = PERFILES[self.perfil][2] if clave == "columnas" else [62, 38]
             pesos = self.datos.get(self.perfil, {}).get(clave)
@@ -168,11 +184,13 @@ class Espacio(QObject):
                 or not archivo.commit()):
             self.c.aviso.setText("No se pudieron guardar los ajustes de apariencia.")
 
-    def elegir(self, perfil, abajo, reiniciar=False):
+    def elegir(self, perfil, posicion, reiniciar=False):
         self.perfil = perfil
         if reiniciar:
             self.datos.pop(perfil, None)
-        self.datos.setdefault(perfil, {})["abajo"] = abajo
+        datos = self.datos.setdefault(perfil, {})
+        datos.pop("abajo", None)
+        datos["posicion"] = posicion
         self.aplicar()
         self.guardar()
 
@@ -194,8 +212,13 @@ class Espacio(QObject):
             selector.addItem(f"{clave}   ·   {nombre}     {' / '.join(map(str, pesos))} %", clave)
         selector.setCurrentIndex(selector.findData(self.perfil))
         caja.addWidget(selector)
-        abajo = QCheckBox("Barra de navegación abajo")
-        caja.addWidget(abajo)
+        etiqueta = QLabel("Posición de la barra de navegación")
+        posicion = QComboBox()
+        posicion.setAccessibleName(etiqueta.text())
+        posicion.addItems(POSICIONES)
+        etiqueta.setBuddy(posicion)
+        caja.addWidget(etiqueta)
+        caja.addWidget(posicion)
         caja.addWidget(QLabel("Arrastra los divisores en la consola. Cada opción\nrecuerda sus propios tamaños y la posición de la barra."))
         restaurar = QPushButton("Restablecer esta distribución")
         caja.addWidget(restaurar)
@@ -211,10 +234,10 @@ class Espacio(QObject):
         fila.addWidget(cancelar)
         fila.addWidget(guardar)
         def mostrar():
-            abajo.setChecked(self.inferior(selector.currentData()))
+            posicion.setCurrentText(self.posicion(selector.currentData()))
             restaurar.setChecked(False)
         def reset():
-            abajo.setChecked(PERFILES[selector.currentData()][1])
+            posicion.setCurrentText(PERFILES[selector.currentData()][1])
             restaurar.setChecked(True)
         restaurar.setCheckable(True)
         restaurar.clicked.connect(reset)
@@ -224,5 +247,5 @@ class Espacio(QObject):
         guardar.setDefault(True)
         mostrar()
         if ventana.exec():
-            self.elegir(selector.currentData(), abajo.isChecked(), restaurar.isChecked())
+            self.elegir(selector.currentData(), posicion.currentText(), restaurar.isChecked())
         ventana.deleteLater()

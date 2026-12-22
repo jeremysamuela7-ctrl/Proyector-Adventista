@@ -76,7 +76,7 @@ Pulsa Ctrl + Mayús + S y elige un nombre nuevo. Revisa las páginas 15 y 16 par
 
 ## Acomoda la consola a tu pantalla
 
-1. **Escoge un perfil.** Abre Ajustes. A coloca los módulos arriba. B los coloca abajo. C da más espacio a la biblioteca. La casilla Barra de navegación abajo permite cambiar la posición en cada perfil.
+1. **Escoge un perfil.** Abre Ajustes. A coloca los módulos arriba. B los coloca abajo. C da más espacio a la biblioteca. Elige Arriba, Abajo o Izquierda y pulsa Guardar. Cada perfil recuerda su posición.
 
 2. **Ajusta los paneles.** Pulsa Guardar. Arrastra las divisiones entre biblioteca, vista previa y monitor. En el Himnario también puedes repartir el espacio entre la letra y la lista de partes.
 

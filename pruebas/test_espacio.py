@@ -1,6 +1,6 @@
 from app import Consola
 from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QApplication, QComboBox, QCheckBox, QPushButton
+from PySide6.QtWidgets import QApplication, QComboBox, QPushButton
 from PySide6.QtTest import QTest
 
 
@@ -58,7 +58,7 @@ def test_perfiles_y_salida(aplicacion, tmp_path):
     imagen = c.salida.imagen.toImage()
     e = c.espacio
     for perfil in "ABC":
-        e.elegir(perfil, perfil == "B")
+        e.elegir(perfil, "Abajo" if perfil == "B" else "Arriba")
         e.grupo.button(2).click()
         c.mostrar_audio("Prueba", True)
         QTest.qWait(70)
@@ -78,7 +78,7 @@ def test_perfiles_y_salida(aplicacion, tmp_path):
     assert d.espacio.perfil == "C"
     assert "partes" in d.espacio.datos["C"]
     assert abs(d.espacio.paneles.sizes()[0] - medidas[0]) < 4
-    d.espacio.elegir("C", False, True)
+    d.espacio.elegir("C", "Arriba", True)
     assert "partes" not in d.espacio.datos["C"]
     d.close()
 
@@ -91,11 +91,60 @@ def test_ajustes_desde_consola(aplicacion, tmp_path):
     def seleccionar():
         dialogo = QApplication.activeModalWidget()
         dialogo.findChild(QComboBox).setCurrentIndex(2)
-        dialogo.findChild(QCheckBox).setChecked(True)
+        dialogo.findChildren(QComboBox)[1].setCurrentText("Abajo")
         next(b for b in dialogo.findChildren(QPushButton) if b.text()=="Guardar").click()
 
     QTimer.singleShot(20, seleccionar)
     next(b for b in c.findChildren(QPushButton) if b.text()=="Ajustes").click()
-    assert c.espacio.perfil == "C" and c.espacio.inferior("C")
+    assert c.espacio.perfil == "C" and c.espacio.posicion("C") == "Abajo"
     assert c.salida.imagen.toImage() == antes
     c.close()
+
+
+def test_barra_izquierda_y_perfiles(aplicacion, tmp_path):
+    import json
+    ruta = tmp_path / "programa.json"
+    (tmp_path / "apariencia.json").write_text(json.dumps({
+        "version": 1, "perfil": "A", "A": {"abajo": True}, "B": {"abajo": False}
+    }))
+    c = Consola(ruta)
+    c.resize(1280, 720)
+    c.show()
+    c.enviar()
+    e = c.espacio
+    assert e.posicion("A") == "Abajo" and e.posicion("B") == "Arriba"
+    imagen = c.salida.imagen.toImage()
+    c.modo.setCurrentIndex(2)
+
+    def mover():
+        dlg = QApplication.activeModalWidget()
+        dlg.findChildren(QComboBox)[1].setCurrentText("Izquierda")
+        next(b for b in dlg.findChildren(QPushButton) if b.text() == "Guardar").click()
+
+    QTimer.singleShot(20, mover)
+    e.ajustes()
+    QTest.qWait(80)
+    assert c.modo.currentIndex() == 2 and e.grupo.checkedId() == 2
+    assert e.barra.geometry().right() < e.paneles.x()
+    for i in range(5):
+        boton = e.grupo.button(i)
+        assert boton.isVisible() and boton.width() >= boton.minimumSizeHint().width()
+        if i:
+            assert boton.y() > e.grupo.button(i-1).geometry().bottom()
+        boton.click()
+        assert c.modo.currentIndex() == i
+        assert c.salida.imagen.toImage() == imagen
+    c.close()
+    d = Consola(ruta)
+    d.show()
+    QTest.qWait(60)
+    e = d.espacio
+    assert e.posicion("A") == "Izquierda" and e.posicion("B") == "Arriba"
+    assert e.barra.geometry().right() < e.paneles.x()
+    for posicion in ("Abajo", "Arriba"):
+        e.elegir("A", posicion)
+        QTest.qWait(40)
+        assert e.grupo.button(4).x() > e.grupo.button(0).x()
+        assert e.barra.width() == e.paneles.width()
+        assert (e.barra.y() > e.paneles.y()) == (posicion == "Abajo")
+    d.close()

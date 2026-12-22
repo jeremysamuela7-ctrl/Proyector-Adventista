@@ -1,8 +1,12 @@
-# Proyector Adventista · Beta 3 R3-F3
+# Proyector Adventista · Beta 3 R3-F4
 
 Candidata para Windows x64 · 0.16.0b3 · etiqueta propuesta `v0.16.0-beta.3`
 
 Esta beta está destinada a ensayos. Incluye el manual sin conexión con **F1**, un culto de 18 actividades, vistas previas multimedia con Qt y avisos de terceros en **Ajustes → Licencias y créditos**. No contiene traducciones bíblicas comerciales, letras ni pistas del himnario.
+
+## Navegación
+
+Abre **Ajustes → Posición de la barra de navegación** y elige **Arriba**, **Abajo** o **Izquierda**. Pulsa Guardar. Cada perfil conserva su posición. Los ajustes anteriores siguen siendo válidos.
 
 ## Qué descargar
 
@@ -24,7 +28,7 @@ Get-FileHash .\Proyector-Adventista-Portable-x64.zip -Algorithm SHA256
 
 La primera preparación requiere internet, unos 140 MB de descarga y 1 GB libre. Se comprueban cuatro descargas mediante [huellas fijas](../scripts/windows/dependencias.lock). No hace falta instalar Python por separado. Después puedes trabajar sin conexión con contenido local.
 
-El instalador usa `%LOCALAPPDATA%\Programs\ProyectorAdventistaBeta\0.16.0b3-r3-f3` y comparte el perfil beta de Windows. Si ya existe esa misma revisión, ofrece abrirla y no sustituye el motor. Para probar una recompilación usa una portable en una carpeta nueva. Para sustituir una instalación de ensayo, cierra la aplicación y conserva una copia del perfil y de la carpeta anterior fuera de la ruta de instalación antes de volver a ejecutar el instalador. No abras dos revisiones a la vez.
+El instalador usa `%LOCALAPPDATA%\Programs\ProyectorAdventistaBeta\0.16.0b3-r3-f4` y comparte el perfil beta de Windows. Si ya existe esa misma revisión, ofrece abrirla y no sustituye el motor. Para probar una recompilación usa una portable en una carpeta nueva. Para sustituir una instalación de ensayo, cierra la aplicación y conserva una copia del perfil y de la carpeta anterior fuera de la ruta de instalación antes de volver a ejecutar el instalador. No abras dos revisiones a la vez.
 
 La portable conserva el perfil en Datos, junto al motor. Conserva toda la carpeta para uso personal. Para compartir, usa únicamente el ZIP original sin inicializar. Consulta [datos locales](DATOS.md) y [avisos de terceros](THIRD_PARTY.md).
 

@@ -132,7 +132,7 @@ def test_vistas_y_filtros(aplicacion,tmp_path):
     c.close()
     d = Consola(ruta)
     assert d.biblioteca.vistas.checkedId() == 1
-    d.espacio.elegir("B",True)
+    d.espacio.elegir("B", "Abajo")
     assert d.biblioteca.vistas.checkedId() == 0
     d.close()
 

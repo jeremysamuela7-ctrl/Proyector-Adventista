@@ -56,7 +56,6 @@ def test_cambios(ancho, alto):
 
 
 def test_desconexion():
-    app = QApplication.instance() or QApplication([])
     c = Consola()
     c.show()
     c.enviar()
@@ -79,7 +78,6 @@ def test_desconexion():
 
 
 def test_desborde():
-    app = QApplication.instance() or QApplication([])
     c = Consola()
     c.show()
     c.enviar()
@@ -91,7 +89,6 @@ def test_desborde():
 
 
 def test_archivo(tmp_path):
-    app = QApplication.instance() or QApplication([])
     ruta = tmp_path / "programa.json"
     c = Consola(ruta)
     c.show()

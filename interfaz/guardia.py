@@ -37,7 +37,7 @@ def cubrir_barra(hwnd):
             continue
         if (user.GetWindowRect(otro, ct.byref(barra))
                 and user.IntersectRect(ct.byref(zona), ct.byref(pantalla), ct.byref(barra))):
-            # HWND_TOPMOST, sin activar, cambiar tamaÃ±o ni mover el destino.
+            # HWND_TOPMOST, sin activar, cambiar tamaño ni mover el destino.
             user.SetWindowPos(hwnd, -1, 0, 0, 0, 0, 0x0013)
             return
 

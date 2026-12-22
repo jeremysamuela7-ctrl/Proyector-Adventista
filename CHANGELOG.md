@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 0.16.0b3 · R3-F4 · Navegación
+
+- La barra de módulos puede situarse a la izquierda, arriba o abajo. Cada perfil conserva sus ajustes previos.
+
 ## 0.16.0b3 · R3-F3 · Recuperación de video
 
 - La pérdida de una pantalla externa guarda el punto del video en reproducción o en pausa. Al reconectar se puede continuar, reiniciar o cancelar con la salida cerrada.

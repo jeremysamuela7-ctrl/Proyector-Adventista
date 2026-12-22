@@ -4,7 +4,6 @@ from PySide6.QtCore import QUrl
 from PySide6.QtWidgets import QPushButton
 from PySide6.QtMultimedia import QMediaPlayer
 from app import Consola
-from interfaz.recuperacion import Interrupcion
 
 
 @pytest.fixture

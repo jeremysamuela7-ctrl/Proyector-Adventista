@@ -4,7 +4,7 @@
 
 ![Service schedule, preview and output monitor](docs/screenshots/portada.png)
 
-**Windows x64 beta 0.16.0b3 R3-F3.** A Spanish-language church projection console built with Python and PySide6. Prepare the next item while the audience continues to see the current output. After installation, local content can be used offline.
+**Windows x64 beta 0.16.0b3 R3-F4.** A Spanish-language church projection console built with Python and PySide6. Prepare the next item while the audience continues to see the current output. After installation, local content can be used offline.
 
 **Demo content only.** Bible DEMO shows synthetic test sentences, not Scripture. The hymnal starts with numbered slots. No Bible translation, published hymn catalog, lyrics, recordings or personal service files are provided. Only use your own or authorized resources.
 
@@ -12,7 +12,7 @@
 
 Check the [SHA-256 digest](docs/RELEASE.md) before launching. Both launchers are unsigned. First setup needs internet, about 140 MB of downloads and 1 GB of free space.
 
-- **Regular use**. Run `Proyector-Adventista-Setup-x64.exe` to install for your Windows account. An existing R3-F3 installation will be reopened.
+- **Regular use**. Run `Proyector-Adventista-Setup-x64.exe` to install for your Windows account. An existing R3-F4 installation will be reopened.
 - **Isolated rehearsal**. Extract `Proyector-Adventista-Portable-x64.zip` into a fresh writable folder and run `ProyectorAdventista.exe`. Keep Motor and Datos with the launcher.
 
 Press **F1** or select **Ayuda** for the offline [Spanish manual](docs/manual/README.md), PDF and rehearsal file. Esc closes help without changing the output.
@@ -32,6 +32,10 @@ Use pythonw.exe for subsequent launches without a console. Alternatively run `uv
 ## Video recovery
 
 Keep the console open after losing the display. When the TV reconnects, confirm the destination and choose **Continuar** to resume from the saved position, **Reproducir desde el inicio** to restart, or **Cancelar** to discard it. The position is kept only for this session.
+
+## Navigation
+
+In **Ajustes**, select **Arriba** (top), **Abajo** (bottom) or **Izquierda** (left) and press **Guardar**. Each profile remembers its own position.
 
 ## First rehearsal
 
